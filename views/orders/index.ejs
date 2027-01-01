@@ -1,0 +1,45 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="order-history">
+        <h2>My Orders</h2>
+        <p>Your purchases, all in one place.</p>
+    </div>
+    
+
+    <% if(orders && orders.length > 0){ %>
+        <hr>
+        
+        <% for(let order of orders){%>
+            <div class="cust-order-border">
+           <i>Order placed on: <%= order.createdAt.toLocaleDateString() %></i>
+            <% for(let item of order.products) {%>
+           
+                <div class="cust-order">               
+                    <img src="<%= item.image %>" alt="<%= item.title %>" class="img-style">
+                    <div class="cust-info">
+                        <p><b><%= item.title %></b></p>
+                        <p>Quantity: <%= item.quantity %></p>
+                        <p><b>&#8377;<%= item.price %></b></p>
+                    </div>
+               </div>
+
+               <!-- <p>sub total: <%= item.price * item.quantity %></p> -->
+            <% } %>
+
+            <div class="order-info">
+                <p>Order total  <b>&#8377;<%= order.totalAmount %></b></p>
+                <p>Payment Status <b><%= order.paymentStatus %></b></p>
+                <p>Order Status <b><%= order.status %></b></p>
+            </div>
+
+                <div class="view-order mb-3">
+                    <a href="/orders/<%= order._id %>">view Orders Details</a>
+                </div>
+            
+            </div> 
+        <% } %>
+        
+     <% } else { %>
+       <p>You haven't placed any orders yet.</p>
+    <% } %>
+    <hr>

@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="order-details">
+        <h2> Order Details</h2>
+        <p>Here you can view your order summary, track its status, and manage your order.</p>
+    </div>
+
+    <div class="cust-order-border mb-5">
+    <i>Order placed on: <%= orderExist.createdAt.toLocaleDateString() %></i>
+    <% for(let item of orderExist.products) {%>
+        <div class="cust-order">
+            <img src="<%= item.image %>" alt="<%= item.title %>" class="img-style">
+            <div class="cust-info">
+                <p><b><%= item.title %></b></p>       
+                <p>Quantity: <%= item.quantity %></p>
+                <p><b>&#8377;<%= item.price %></b></p>
+            </div>          
+        </div>
+        
+        <!-- <p>sub total: <%= item.price * item.quantity %></p> -->
+    <% } %>
+    <div class="order-info">
+        <h5>Order Information</h5>
+        <p>Order Total: <b>&#8377;<%= orderExist.totalAmount %></b></p>
+        <p>Order Status: <b><%= orderExist.status %></b></p>
+        <p>Payment Status: <b><%= orderExist.paymentStatus %></b></p>
+    </div>
+    
+    <% if(orderExist.paymentStatus === "Pending" && orderExist.status === "Pending"){ %>
+        <div class="pay-now mb-3">
+            <a href="/checkout/<%= orderExist._id %>">Pay Now</a>
+        </div>
+        
+    <% } %>
+
+    <form action="/orders/<%= orderExist._id %>/cancel?_method=PATCH" method="POST">
+        <% if(orderExist.status === "Pending" && orderExist.paymentStatus === "Pending"){ %>
+            <div class="cancel-order mb-3">
+                <button type="submit">cancel order</button>
+            </div>
+        <% } %>
+    </form>
+    </div>

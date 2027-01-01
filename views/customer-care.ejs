@@ -1,0 +1,184 @@
+<% layout("/layouts/boilerplate") %>
+
+<section id="contact-us" class="container my-5">
+<h2 class="text-center mb-3" style="color: #d19d82;">Contact Us</h2>
+<p class="text-center mb-4" style="color: #78685B;">We'd love to hear from you! Send us your questions or feedback, and we'll be happy to help.</p>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <form action="/contact" method="POST">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" placeholder="enter your name" class="form-control mb-3" required>
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" placeholder="enter your email id" class="form-control mb-3" required>
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="enter your subject" class="form-control mb-3" required>
+            <label for="message" class="form-label">Message</label>
+            <textarea type="text" id="message" name="message" placeholder="enter your message" class="form-control mb-3" rows="5" required></textarea>
+            <button type="submit" class="btn btn-primary">submit</button>
+        </form>
+    </div>
+</div>
+</section>  
+
+<section id="faqs" class="container  mt-5 mb-3">
+<h2 class="text-center mb-3" style="color: #d19d82;">FAQs</h2>
+<p class="text-center mb-4" style="color: #78685B;">Find answers to common questions about shopping, payments,
+orders and returns at SHOPELLO.</p>
+<div class="accordion" id="faqAccordion">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqOne">
+                How can I place an order?
+            </button>
+        </h2>
+
+        <div id="faqOne" class="accordion-collapse collapse show"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                Browse our products, select your preferred candle,
+                add it to your cart, and proceed to checkout.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqTwo">
+                What payment methods are available?
+            </button>
+        </h2>
+
+        <div id="faqTwo" class="accordion-collapse collapse"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                We accept payments through Razorpay.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqThree">
+                Can I cancel my order?
+            </button>
+        </h2>
+
+        <div id="faqThree" class="accordion-collapse collapse"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                Yes, you can cancel your order while its status is Pending. 
+                Once the order has been shipped or delivered, cancellation is not available.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqFour">
+                How can I track my order?
+            </button>
+        </h2>
+
+        <div id="faqFour" class="accordion-collapse collapse"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                Once your order is shipped, 
+                you can check its current status by visiting the My Orders section in your SHOPELLO account.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqFive">
+                Can I return a product?
+            </button>
+        </h2>
+
+        <div id="faqFive" class="accordion-collapse collapse"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                Currently, we do not offer product returns. If you receive a damaged or incorrect product, 
+                please contact our customer support for assistance.
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqSix">
+                How can I contact customer support?
+            </button>
+        </h2>
+
+        <div id="faqSix" class="accordion-collapse collapse"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+                You can contact our customer support by filling out the Contact Us form on this page. 
+                Our team will review your message and get back to you through email.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</section>   
+
+<section id="shipping-policy" class="container mt-3 mb-4 py-3 px-4 rounded">
+    <h2 class="text-center mb-4" style="color: #d19d82;">
+        Shipping Policy
+    </h2>
+
+    <div class="py-4 px-4" style="background-color: #E5E9E1;">
+    <h5 style="color: #6b4937;">Order Processing</h5>
+    <p style="color: #78685B;">Orders are processed after successful payment confirmation.</p>
+    <h5 style="color: #6b4937;">Shipping Time</h5>
+    <p style="color: #78685B;">Delivery timelines may vary depending on the customer's location.</p>
+    <h5 style="color: #6b4937;">Shipping Charges</h5>
+    <p style="color: #78685B;">Applicable shipping charges will be displayed during checkout.</p>
+    <h5 style="color: #6b4937;">Delivery Updates</h5>
+    <p style="color: #78685B;">Customers can check their order status in the My Orders section.</p>
+    </div>
+</section>
+
+<section id="returns" class="container mt-3 mb-4 py-3 px-4 rounded">
+    <h2 class="text-center mb-4" style="color: #d19d82;">
+        Returns & Refunds
+    </h2>
+
+    
+    <div class="py-3 px-4" style="background-color: #E5E9E1;">
+    <ol>
+    <li>
+        <h5 style="color: #6b4937;">Return Policy</h5>
+        <p style="color: #78685B;">Currently, we do not accept returns for change of mind.</p>
+    </li>
+
+    <li>
+        <h5 style="color: #6b4937;">Damaged or Incorrect Products</h5>
+        <p style="color: #78685B;">If you receive a damaged or incorrect product, 
+        please contact our customer support through the Contact Us form
+        </p>
+    </li>
+
+    <li>
+        <h5 style="color: #6b4937;">Refund Policy</h5>
+        <p style="color: #78685B;">Refund requests for eligible damaged or incorrect products will be reviewed by our support team. 
+        Approved refunds will be processed through the original payment method.
+        </p>
+    </li> 
+    </ol>   
+    </div>
+</section>    

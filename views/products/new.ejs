@@ -1,0 +1,73 @@
+<% layout("/layouts/boilerplate") %>
+
+    <h1>Create New Product</h1>
+
+    <div class="row">
+        <div class="col-8 offset-2">
+            <form method="POST" action="/products" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input name="product[title]" type="text" placeholder="enter product title" class="form-control" required>
+                    <div class="valid-feedback">title looks good</div>
+                </div>
+        
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="product[description]" type="text" placeholder="enter product description" class="form-control" required></textarea>
+                    <div class="valid-feedback">description is nice</div>
+                    <div class="invalid-feedback">description is poor</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Product Image</label>
+                    <input name="product[image]" type="file" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="price" class="form-label">Price</label>
+                    <input name="product[price]" type="text" placeholder="enter product price" class="form-control" required>
+                    <div class="invalid-feedback">please enter valid price</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="product[category]" id="category" class="form-select" required>
+                        <option value="">Select Category</option>
+                        <option value="Jar">Jar Candles</option>
+                        <option value="Pillar">Pillar Candles</option>
+                        <option value="Tea Light">Tea Light Candles</option>
+                        <option value="Decorative">Decorative Candles</option>
+                        <option value="Gift">Gift Candles</option>
+                    </select>
+                    <div class="invalid-feedback">please select option</div>
+                </div>
+
+                <button class="add-btn">Add</button>
+                <br><br>
+            </form>
+        </div>
+    </div>
+
+
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+(function () {
+  'use strict'
+
+  // Fetch all the forms we want to apply custom Bootstrap validation styles to
+  var forms = document.querySelectorAll('.needs-validation')
+
+  // Loop over them and prevent submission
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+
+        form.classList.add('was-validated')
+      }, false)
+    })
+})()
+</script>

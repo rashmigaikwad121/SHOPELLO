@@ -1,0 +1,159 @@
+<% layout("/layouts/boilerplate") %>
+
+<h2 class="text-center mt-4">My Shopping Cart</h2>
+
+<div class="product-cart mt-5">
+    <p>Product</p>
+    <p>Price</p>
+    <p>Quantity</p>
+    <p>Total</p>
+</div>
+
+<% if (cart && cart.products.length > 0) { %>
+
+    <% let grandTotal = cart.products.reduce((total, item) => {
+        return total + (item.product.price * item.quantity);
+    }, 0); %>
+
+    <p id="cartMessage"></p>
+
+    <% for (let item of cart.products) { %>
+
+        <div class="cart-row">
+
+            <!-- Product -->
+            <div class="cart-product-info">
+                <img src="<%= item.product.image.url %>" alt="<%= item.product.title %>">
+                <h5><%= item.product.title %></h5>
+            </div>
+
+            <!-- Price -->
+            <p>₹<%= item.product.price %></p>
+
+            <!-- Quantity -->
+            <div class="qunt-inc-dec">
+                <form class="decreaseQuantityForm" action="/cart/<%= item.product._id %>/decrease" method="POST">
+                    <button type="submit">-</button>
+                </form>
+
+                <p class="quantity" data-price="<%= item.product.price %>"><%= item.quantity %></p>
+
+                <form class="increaseQuantityForm" action="/cart/<%= item.product._id %>/increase" method="POST">
+                    <button type="submit">+</button>
+                </form>
+            </div>
+
+            <!-- Total -->
+            <p>₹<span class="productSubtotal"><%= item.product.price * item.quantity %></span></p>
+
+            <!-- Remove -->
+            <form action="/cart/<%= item.product._id %>?_method=DELETE" method="POST">
+                <button class="cart-remove-btn">Remove</button>
+            </form>
+
+        </div>
+
+        <hr>
+
+    <% } %>
+
+    <div class="cart-summary">
+    <p>Grand Total: <span id="grandTotal"><%= grandTotal %></span></p>
+
+    <form action="/checkout" method="POST">
+        <button type="submit">Proceed to checkout</button>
+    </form>
+    </div>
+
+<% } else { %>
+
+    <p>Your cart is empty.</p>
+    <a href="/products">Continue Shopping</a>
+
+<% } %>
+
+     <hr>  
+
+
+
+<script>
+    let increaseQuantityForm=document.querySelectorAll(".increaseQuantityForm");
+    let decreaseQuantityForm=document.querySelectorAll(".decreaseQuantityForm");
+
+    increaseQuantityForm.forEach((form)=>{   
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        let url=form.action;
+        let method=form.method;
+        try{
+            let response=await fetch(url,{method:method});
+            if(response.ok){
+                let data=await response.json();
+                let quantityElement=form.parentElement.querySelector(".quantity");
+                quantityElement.innerText=data.quantity;
+                let productDetails =form.parentElement.parentElement;
+                let productSubtotal =productDetails.querySelector(".productSubtotal")
+                let price=Number(quantityElement.dataset.price);
+                let subtotal=price * data.quantity;
+                productSubtotal.innerText=subtotal;
+                let allSubtotals =document.querySelectorAll(".productSubtotal");
+                let newGrandTotal=[...allSubtotals].reduce((total,item)=>{
+                    return total + Number(item.innerText);
+                },0);
+                let grandTotalElement =document.querySelector("#grandTotal");
+                grandTotalElement.innerText=newGrandTotal;
+                let cartMessage=document.querySelector("#cartMessage");
+                cartMessage.innerText=data.message;
+            }
+            else{
+                console.log("something went wrong");
+            }
+            
+        }catch(err){
+            console.log(err);
+        }
+        
+    });
+    });
+
+
+    decreaseQuantityForm.forEach((form)=>{
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        let url=form.action;
+        let method=form.method;
+        try{
+            let response=await fetch(url,{method:method});
+            if(response.ok){
+                let data=await response.json();
+                let quantityElement=form.parentElement.querySelector(".quantity");
+                quantityElement.innerText=data.quantity;
+                let productDetails =form.parentElement.parentElement;
+                let productSubtotal =productDetails.querySelector(".productSubtotal")
+                let price=Number(quantityElement.dataset.price);
+                let subtotal=price * data.quantity;
+                productSubtotal.innerText=subtotal;
+                let allSubtotals =document.querySelectorAll(".productSubtotal");
+                let newGrandTotal=[...allSubtotals].reduce((total,item)=>{
+                    return total + Number(item.innerText);
+                },0);
+                let grandTotalElement =document.querySelector("#grandTotal");
+                grandTotalElement.innerText=newGrandTotal;
+                let cartMessage=document.querySelector("#cartMessage");
+                cartMessage.innerText=data.message;
+            }
+            else{
+                console.log("something went wrong");
+            }
+            
+        }catch(err){
+            console.log(err);
+        }
+        
+    });
+    });
+
+</script>
+
+
+    

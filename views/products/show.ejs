@@ -1,0 +1,75 @@
+<% layout("/layouts/boilerplate") %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPELLO</title>
+</head>
+<body>
+
+<div class="row mt-3 mb-3">
+    <div class="col-8 offset-2">
+    <div class="show-card">
+        <img class="card-img-top" src="<%= product.image.url %>" alt="Card image cap">
+        <div class="card-img-overlay">abcd</div>
+        <div class="show-card-body">
+            <h5 class="show-card-title"><%= product.title %></h5>
+            <p class="show-card-text"><%= product.description %></p>
+            <p class="show-card-text">&#8377; <%=product.price.toLocaleString('en-IN') %></p>          
+        </div>
+
+        <div class="cart-func mb-1">
+            <% if(!currUser || currUser.role==="customer") { %> 
+            
+                <form id="addToCartForm" action="/cart/<%= product._id %>" method="post">
+                    <button class="add-cart-btn">Add to Cart</button>
+                    <p id="cartMessage"></p>
+                </form>
+            <button class="buy-btn">Buy Now</button>
+            <% } %>
+        </div>
+
+        <div class="show-edit-del">
+            <% if(currUser && currUser.role==="owner") { %>
+            <a href="/products/<%= product._id %>/edit" class="edit-product mt-3 mb-2">edit</a>
+            <form method="POST" action="/products/<%= product._id %>?_method=DELETE">
+                <button class="delete-btn mt-3 mb-2">Delete</button>
+                <% } %>
+            </form>
+        </div>
+
+    </div>
+    </div>
+</div>
+
+
+<script>
+    let addToCartForm=document.querySelector("#addToCartForm");
+    addToCartForm.addEventListener("submit", async function(event){
+        event.preventDefault();
+        let url=addToCartForm.action;
+        let method=addToCartForm.method;
+        try{
+            let response=await fetch(url,{method:method});
+            if(response.ok){      
+                let data=await response.json();
+                let cartMessage=document.querySelector("#cartMessage");
+                cartMessage.innerText=data.message;
+            }
+            else{
+                console.log("something went wrong");
+            }
+        }catch(err){
+            console.log(err);
+        }
+       
+    })
+</script>
+
+    
+
+    
+</body>
+</html>

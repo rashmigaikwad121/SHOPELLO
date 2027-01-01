@@ -1,0 +1,55 @@
+<% layout("/layouts/boilerplate") %>
+
+<body>
+    <div class="pay-page mb-4 mt-5">
+        <h2 class="text-center mt-4">complete your payment</h2>
+        <p>Your order is waiting! Complete your payment to confirm it.</p>
+    
+        <p><b>Amount to Pay: &#8377;<%= order.totalAmount %></b></p>
+    
+        <button id="rzp-button" class="pay-now">Pay Now</button>
+    </div>
+
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+<script>
+    console.log("Checkout script loaded");
+    let options={
+        key: "<%= key %>",
+        amount: "<%= razorpayOrder.amount %>",
+        currency: "INR",
+        name: "SHOPELLO",
+        description: "Purchase Products",
+        order_id: "<%= razorpayOrder.id %>",
+        handler: async function(response) {
+                let result = await fetch("/verify-payment", {
+                    method: "POST",
+                    headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(response)
+                });
+
+                let data = await result.json();
+                if (data.success) {
+                    window.location.href = data.redirectUrl;
+                }
+        },
+        modal: {
+            ondismiss: function() {
+                alert("Payment cancelled. You can try again.");
+            }
+        }
+    };
+    
+    let rzp = new Razorpay(options);
+    rzp.on("payment.failed", function(response) {
+    alert("Payment failed. Please try again.");
+    console.log(response.error);
+     });
+    document.getElementById("rzp-button").onclick=function(e){
+        rzp.open();
+        e.preventDefault();
+    }
+</script>

@@ -1,0 +1,78 @@
+<nav class="navbar navbar-expand-md shopello-nav  fixed-top">
+    <div class="container-fluid">
+
+        <!-- Hamburger button -->
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Only these links go inside hamburger -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/products">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">About</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                        role="button" data-bs-toggle="dropdown">
+                        Shop
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/products?category=Jar%20Candles">Jar Candles</a></li>
+                        <li><a class="dropdown-item" href="/products?category=Pillar%20Candles">Pillar Candles</a></li>
+                        <li><a class="dropdown-item" href="/products?category=Tea%20Light%20Candles">Tea Light Candles</a></li>
+                        <li><a class="dropdown-item" href="/products?category=Decorative%20Candles">Decorative Candles</a></li>
+                        <li><a class="dropdown-item" href="/products?category=Gift%20Candles">Gift Candles</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Logo stays outside hamburger -->
+        <a class="navbar-brand shopello-brand" href="/products">
+            <i class="fa-brands fa-shopify"></i>
+            <span class="brand-text">SHOPELLO</span>
+        </a>
+
+        <!-- Icons stay outside hamburger -->
+        <div class="shopello-icons">
+            <form action="/products" method="GET" class="search-form">
+                <input name="search" type="text" placeholder="search product" class="find">
+                <button type="submit" class="btn-search-icon"><i class="fa-solid fa-magnifying-glass search-icon"></i></button>
+            </form>
+
+            <div class="dropdown">
+                <a href="#" data-bs-toggle="dropdown">
+                   <i class="fa-regular fa-user"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <% if(!currUser){ %>
+                    <li><a class="dropdown-item" href="/login">Login</a></li>
+                    <li><a class="dropdown-item" href="/signup">Sign Up</a></li>
+                    <% } else {%>
+                        <% if(currUser.role === "customer") { %>
+                            <li><a class="dropdown-item" href="/orders">My Orders</a></li>
+                        <% } %>
+                        <% if(currUser && currUser.role === "owner"){ %>
+                            <li><a class="dropdown-item" href="/products/new">Create Product</a></li>
+                            <li><a class="dropdown-item" href="/owner/orders">Manage Orders</a></li>
+                        <% } %>
+                    <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                    <% } %>                
+                </ul>
+            </div>
+            
+            <% if(!currUser || currUser.role === "customer"){ %>
+                    <a href="/cart"><i class="fa-solid fa-cart-shopping"></i></a>
+            <% } %>
+        </div>
+
+    </div>
+</nav>

@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate") %>
+
+    <h2 class="owner-orders-heading">Manage Customer Orders</h2>
+    <p class="owner-orders-description">
+    View customer orders and manage their delivery status.
+    </p>
+    <% for(let order of CustomerOrderExist){ %>
+        <div class="owner-order-card">
+            <div class="owner-order-header">
+                <div class="owner-header-top">
+                    <p class="owner-order-id">Order ID: <%= order._id %></p>
+                    <p class="owner-status-badge">Order Status: <%= order.status %></p>
+                </div>
+                 <p class="owner-customer-name">Customer: <%= order.user.username %></p>
+                 <p>Payment Status: <%= order.paymentStatus %></p>
+                 <p class="owner-order-date">Order Date: <%= order.createdAt.toLocaleDateString() %></p>
+            </div>
+
+        <% for(let item of order.products) {%>
+            <div class="owner-product-row">
+                <img src="<%= item.image %>" alt="<%= item.title %>">
+               <div class="owner-product-info">
+                    <p class="owner-product-title"><%= item.title %></p>
+                    <p>Quantity: <%= item.quantity %></p>
+                    <p>Price: ₹<%= item.price %></p>
+                    <!-- <p>Subtotal: ₹<%= item.price * item.quantity %></p> -->
+                </div>
+            </div>
+        <% } %>
+
+        <div class="owner-order-details">
+            <p><b>Order Total</b></p>
+            <p class="owner-order-summary">&#8377;<%= order.totalAmount %></p>
+        </div>
+        
+
+
+        <form action="/owner/orders/<%= order._id %>/status?_method=PATCH" method="POST">
+       <label for="customer-order-status">Update Delivery Status</label>
+        <select name="status" id="customer-order-status">
+            <option value="Pending" <%= order.status === "Pending" ? "selected" : "" %>>Pending</option>
+            <option value="Shipped" <%= order.status === "Shipped" ? "selected" : "" %>>Shipped</option>
+            <option value="Delivered" <%= order.status === "Delivered" ? "selected" : "" %>>Delivered</option>
+        </select>
+        <button type="submit">Update Status</button>
+    </form>
+    </div>
+    <% } %>

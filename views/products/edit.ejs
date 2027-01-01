@@ -1,0 +1,85 @@
+<% layout("/layouts/boilerplate") %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPELLO</title>
+</head>
+<body>
+    <h1>Edit Product</h1>
+    <div class="row offset-2 mt-3">
+        <div class="col-8">
+    <form method="POST" action="/products/<%= product._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input name="product[title]" type="text" value="<%= product.title %>" class="form-control" required>
+                <div class="valid-feedback">title looks good</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="product[description]" type="text" value="" class="form-control" required><%= product.description %></textarea>
+                <div class="invalid-feedback">description is poor</div>
+        </div>
+      
+        <div class="mb-3">
+            original product image <br>
+            <img src="<%= originalImgUrl %>" class="img-thumbnail" width="150">
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload New Product Image</label>
+            <input name="product[image]" type="file" class="form-control">
+        </div>
+        
+        
+        <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input name="product[price]" type="text" value="<%= product.price %>" class="form-control" required>
+                <div class="invalid-feedback">please enter valid price</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+                <select name="product[category]" id="category" class="form-select" required>
+                    <option value="">Select Category</option>
+                    <option value="Jar" <%= product.category === "Jar" ? "selected" : "" %>>Jar Candles</option>
+                    <option value="Pillar" <%= product.category === "Pillar" ? "selected" : "" %>>Pillar Candles</option>
+                    <option value="Tea Light" <%= product.category === "Tea Light" ? "selected" : "" %>>Tea Light Candles</option>
+                    <option value="Decorative" <%= product.category === "Decorative" ? "selected" : "" %>>Decorative Candles</option>
+                    <option value="Gift" <%= product.category === "Gift" ? "selected" : "" %>>Gift Candles</option>
+                </select>
+                <div class="invalid-feedback">please select option</div>
+        </div>
+
+        <button class="edit-btn mb-3">Edit</button>
+    </form>
+    </div>
+    </div>
+    
+</body>
+</html>
+
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+(function () {
+  'use strict'
+
+  // Fetch all the forms we want to apply custom Bootstrap validation styles to
+  var forms = document.querySelectorAll('.needs-validation')
+
+  // Loop over them and prevent submission
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+
+        form.classList.add('was-validated')
+      }, false)
+    })
+})()
+</script>
