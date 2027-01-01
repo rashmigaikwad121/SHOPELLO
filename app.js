@@ -114,8 +114,7 @@ const isCustomer = (req, res, next) => {
 };
 
 app.get("/",(req,res)=>{
-    console.log("Hi iam root");
-    res.send("iam root page");
+   res.redirect("/products");
 });
 
 const validateProduct=(req,res,next)=>{
